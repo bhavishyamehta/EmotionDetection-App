@@ -10,19 +10,13 @@
 1. [Overview](#-overview)
 2. [Features](#-features)
 3. [Tech Stack](#-tech-stack)
-4. [Project Structure](#-project-structure)
-5. [Prerequisites](#-prerequisites)
-6. [Installation & Setup](#-installation--setup)
-7. [Backend Setup](#-backend-setup-important)
-8. [Configuration](#-configuration)
-9. [Running the App](#-running-the-app)
-10. [How to Use](#-how-to-use)
-11. [Architecture](#-architecture)
-12. [API Documentation](#-api-documentation)
-13. [Troubleshooting](#-troubleshooting)
-14. [Limitations](#-limitations)
-15. [Future Enhancements](#-future-enhancements)
-
+4. [Prerequisites](#-prerequisites)
+5. [Installation & Setup](#-installation--setup)
+6. [Backend Setup](#-backend-setup-important)
+7. [Running the App](#-running-the-app)
+8. [How to Use](#-how-to-use)
+9. [Architecture](#-architecture)
+10. [API Documentation](#-api-documentation)
 ---
 
 ## 🎯 Overview
@@ -66,7 +60,6 @@ This is a proof-of-concept demonstration application showcasing real-time emotio
 - **100% Jetpack Compose** declarative UI
 - **Material Design 3** components
 - **Bottom Navigation** for easy screen switching
-- **Smooth animations** and transitions
 - **Clean and minimal** design aesthetic
 - **Responsive layouts**
 
@@ -145,10 +138,20 @@ This is a proof-of-concept demonstration application showcasing real-time emotio
 
 ### Step 1: Clone or Download the Project
 
+**For Frontend(Android)**
 ```bash
 # Using Git
-git clone https://github.com/yourusername/emotion-detection-app.git
-cd emotion-detection-app
+git clone https://github.com/bhavishyamehta/EmotionDetection-App.git
+cd EmotionDetection-App
+
+# Or download ZIP file and extract
+```
+
+**For Backend(Ktor Server)**
+```bash
+# Using Git
+git clone https://github.com/bhavishyamehta/EmotionDetection-Server.git
+cd EmotionDetection-Server
 
 # Or download ZIP file and extract
 ```
@@ -187,32 +190,7 @@ cd emotion-detection-app
 
 ### Running Backend Locally
 
-#### Method 1: Using Gradle (Recommended)
-
-```bash
-# Navigate to backend directory
-cd backend/
-
-# Start the server
-./gradlew run
-
-# On Windows:
-gradlew.bat run
-
-# Alternative (if gradlew is not executable):
-chmod +x gradlew
-./gradlew run
-```
-
-**Expected Output:**
-```
-Application started in 2.5 seconds
-[main] INFO ktor.application - Responding at http://0.0.0.0:8080
-```
-
-**Server will be running at:** `http://localhost:8080`
-
-#### Method 2: Using IntelliJ IDEA / Android Studio
+#### Using IntelliJ IDEA / Android Studio
 
 1. **Open** the `backend` folder in IntelliJ IDEA or Android Studio
 2. **Navigate to:** `src/main/kotlin/com/emotiondetection/Application.kt`
@@ -225,12 +203,6 @@ Application started in 2.5 seconds
 **Browser Method:**
 - Open browser and navigate to: `http://localhost:8080`
 - Expected response: `"Emotion Detection API is running!"`
-
-**Command Line Method:**
-```bash
-curl http://localhost:8080
-# Response: Emotion Detection API is running!
-```
 
 ### Test Backend API
 
@@ -256,71 +228,6 @@ curl -X POST http://localhost:8080/analyze-text \
 - **CORS:** Enabled for all origins
 - **Authentication:** None (demo purposes)
 - **Logging:** Enabled via Logback
-
----
-
-## ⚙️ Configuration
-
-### 1. Configure Backend URL (CRITICAL!)
-
-**File:** `app/src/main/java/com/david/emotiondetection/data/remote/RetrofitClient.kt`
-
-```kotlin
-object RetrofitClient {
-    // ⚠️ IMPORTANT: Configure this based on your setup
-    
-    // FOR ANDROID EMULATOR (Default):
-    private const val BASE_URL = "http://10.0.2.2:8080/"
-    
-    // FOR PHYSICAL DEVICE (Change to your computer's IP):
-    // private const val BASE_URL = "http://192.168.1.100:8080/"
-}
-```
-
-#### Understanding Network Configuration:
-
-**Using Android Emulator:**
-- The emulator runs in a virtual network
-- `localhost` or `127.0.0.1` refers to the emulator itself, not your computer
-- Use `10.0.2.2` to access your computer's localhost
-- Therefore: `http://10.0.2.2:8080/`
-
-**Using Physical Android Device:**
-- The device is on your WiFi network
-- You must use your computer's actual IP address
-- Both computer and phone must be on the **same WiFi network**
-- Format: `http://YOUR_COMPUTER_IP:8080/`
-
-#### How to Find Your Computer's IP Address:
-
-**Windows:**
-```bash
-ipconfig
-# Look for "IPv4 Address" under your active network adapter
-# Example: 192.168.1.100
-```
-
-**macOS:**
-```bash
-ifconfig | grep "inet "
-# Look for inet address (not 127.0.0.1)
-# Example: inet 192.168.1.100
-```
-
-**Linux:**
-```bash
-ip addr show
-# Look for inet under your network interface
-# Example: inet 192.168.1.100/24
-```
-
-#### Configuration Checklist:
-
-- ✅ Backend server is running on port 8080
-- ✅ BASE_URL is correctly set (10.0.2.2 for emulator, your IP for physical device)
-- ✅ Computer and phone are on the same WiFi network (for physical device)
-- ✅ Firewall allows port 8080 connections
-- ✅ `usesCleartextTraffic="true"` is enabled in AndroidManifest.xml
 
 ---
 
@@ -587,24 +494,6 @@ ChatScreen observes state change
 UI displays message with emotion result
 ```
 
-### Key Architecture Principles
-
-1. **Unidirectional Data Flow**
-    - Data flows down (ViewModel → View)
-    - Events flow up (View → ViewModel)
-
-2. **Single Source of Truth**
-    - ViewModel holds the authoritative UI state
-    - Views never modify state directly
-
-3. **Separation of Concerns**
-    - Each layer has specific responsibility
-    - No cross-layer dependencies
-
-4. **Dependency Injection**
-    - Hilt provides dependencies
-    - Easy testing and modularity
-
 ---
 
 ## 📡 API Documentation
@@ -787,211 +676,6 @@ curl -X POST http://localhost:8080/analyze-text \
 
 ---
 
-## 🔧 Troubleshooting
-
-### Issue 1: Backend Connection Failed
-
-**Error:** `java.net.ConnectException: Failed to connect to localhost/127.0.0.1:8080`
-
-**Possible Causes & Solutions:**
-
-1. **Backend Not Running:**
-   ```bash
-   # Start backend server
-   cd backend/
-   ./gradlew run
-   
-   # Verify it's running
-   curl http://localhost:8080
-   ```
-
-2. **Incorrect BASE_URL:**
-    - Check `RetrofitClient.kt`
-    - Emulator: Should be `http://10.0.2.2:8080/`
-    - Physical device: Should be `http://YOUR_IP:8080/`
-
-3. **Not on Same WiFi Network (Physical Device):**
-    - Both phone and computer must be on same network
-    - Check WiFi settings on both devices
-
-4. **Firewall Blocking Port 8080:**
-   ```bash
-   # Windows: Temporarily disable firewall or allow port 8080
-   # Mac: System Preferences → Security & Privacy → Firewall
-   # Linux: Check ufw or iptables
-   ```
-
-5. **Verify Backend Server:**
-   ```bash
-   # Check if port 8080 is in use
-   # Windows:
-   netstat -ano | findstr :8080
-   
-   # Mac/Linux:
-   lsof -i :8080
-   ```
-
-### Issue 2: Camera Not Working
-
-**Error:** Black screen or "Camera permission denied"
-
-**Solutions:**
-
-1. **Grant Permission Manually:**
-    - Settings → Apps → Emotion Detection
-    - Permissions → Camera → Allow
-
-2. **Reinstall App:**
-   ```bash
-   adb uninstall com.david.emotiondetection
-   ./gradlew installDebug
-   ```
-
-3. **Emulator Camera Setup:**
-    - AVD Manager → Edit device → Show Advanced Settings
-    - Camera → Front: Webcam1 or Emulated
-    - Restart emulator
-
-4. **Check Camera Availability:**
-    - Another app might be using camera
-    - Close other camera apps
-    - Restart device
-
-### Issue 3: Gradle Sync Failed
-
-**Error:** "Gradle sync failed" or dependency resolution issues
-
-**Solutions:**
-
-1. **Invalidate Caches:**
-    - File → Invalidate Caches → Restart
-    - Wait for Android Studio to restart
-
-2. **Check Internet Connection:**
-    - Gradle needs to download dependencies
-    - Check your network connection
-
-3. **Update Gradle Wrapper:**
-   ```bash
-   ./gradlew wrapper --gradle-version=8.2
-   ```
-
-4. **Clean and Rebuild:**
-    - Build → Clean Project
-    - Build → Rebuild Project
-
-5. **Delete Build Folders:**
-   ```bash
-   rm -rf .gradle
-   rm -rf app/build
-   ./gradlew clean
-   ```
-
-### Issue 4: Kotlin Serialization Error
-
-**Error:** `SerializationException: Serializer for class 'Camera' is not found`
-
-**Solution:**
-
-Add serialization plugin in `app/build.gradle.kts`:
-
-```kotlin
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.serialization")  // Add this
-    id("com.google.dagger.hilt.android")
-    kotlin("kapt")
-}
-
-dependencies {
-    // Add this dependency
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
-}
-```
-
-And ensure routes are marked as `@Serializable`:
-
-```kotlin
-@Serializable
-object Camera : NavRoute
-
-@Serializable
-object Chat : NavRoute
-```
-
-### Issue 5: App Crashes on Launch
-
-**Solutions:**
-
-1. **Check Logcat:**
-   ```bash
-   adb logcat | grep "emotiondetection"
-   ```
-
-2. **Look for Common Issues:**
-    - Missing dependencies
-    - ProGuard configuration errors
-    - Hilt/Dagger injection issues
-
-3. **Clean Build:**
-    - Build → Clean Project
-    - Build → Rebuild Project
-    - Run app again
-
-4. **Check Hilt Setup:**
-    - Verify `@HiltAndroidApp` on Application class
-    - Verify `@AndroidEntryPoint` on MainActivity
-    - Check all Hilt modules are properly configured
-
-### Issue 6: ML Kit Face Detection Not Working
-
-**Error:** Face not detected or detection is slow
-
-**Solutions:**
-
-1. **Ensure Good Lighting:**
-    - Face should be well-lit
-    - Avoid backlighting
-
-2. **Position Face Correctly:**
-    - Center face in camera view
-    - Keep face at reasonable distance
-
-3. **Check ML Kit Dependencies:**
-   ```kotlin
-   implementation("com.google.mlkit:face-detection:16.1.6")
-   ```
-
-4. **Verify Camera Permissions:**
-    - Check AndroidManifest.xml
-    - Verify runtime permissions are granted
-
-### Issue 7: Network Timeout
-
-**Error:** `SocketTimeoutException` or timeout errors
-
-**Solutions:**
-
-1. **Increase Timeout in RetrofitClient:**
-   ```kotlin
-   private val okHttpClient = OkHttpClient.Builder()
-       .connectTimeout(30, TimeUnit.SECONDS)
-       .readTimeout(30, TimeUnit.SECONDS)
-       .writeTimeout(30, TimeUnit.SECONDS)
-       .build()
-   ```
-
-2. **Check Network Speed:**
-    - Slow network may cause timeouts
-    - Try on different network
-
-3. **Backend Response Time:**
-    - Check if backend is processing slowly
-    - Monitor backend logs
-
----
-
 ## ⚠️ Limitations
 
 ### Face Emotion Detection Limitations
@@ -1107,123 +791,6 @@ object Chat : NavRoute
 
 ---
 
-## 🚀 Future Enhancements
-
-### Short-Term Improvements (1-2 weeks)
-
-- [ ] Add more emotions (Angry, Surprised, Disgusted, Fearful)
-- [ ] Implement dark mode support
-- [ ] Add emotion history timeline
-- [ ] Export emotion data to CSV/PDF
-- [ ] Support multiple face detection
-- [ ] Add back camera support
-- [ ] Improve UI/UX with animations
-- [ ] Add haptic feedback
-- [ ] Include confidence visualization (graphs/charts)
-
-### Medium-Term Features (1-2 months)
-
-- [ ] Train custom ML model for better face emotion accuracy
-- [ ] Integrate advanced NLP (BERT, transformers)
-- [ ] Add voice/audio emotion detection
-- [ ] Support real-time translation and multilingual analysis
-- [ ] Deploy backend to cloud (Firebase, AWS, GCP)
-- [ ] Implement user authentication (Firebase Auth, OAuth)
-- [ ] Add emotion statistics and analytics
-- [ ] Create emotion tracking dashboard
-- [ ] Implement offline mode with local text analysis
-- [ ] Add data synchronization across devices
-
-### Long-Term Vision (3-6 months)
-
-- [ ] Video emotion analysis (analyze recorded videos)
-- [ ] Group emotion detection (multiple people)
-- [ ] AR filters and effects based on emotions
-- [ ] Integration with wearable devices (smartwatch)
-- [ ] Mental health insights and recommendations
-- [ ] Mood tracking over time with trends
-- [ ] Social features (share emotions, connect with friends)
-- [ ] Machine learning model training with user data
-- [ ] Advanced analytics and reporting
-- [ ] Enterprise features (team emotion tracking)
-
----
-
-## 📊 Performance Considerations
-
-### Optimization Done
-
-1. **CameraX Backpressure Strategy:**
-   ```kotlin
-   ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
-   ```
-    - Drops old frames if processing is slow
-    - Keeps UI responsive
-
-2. **Coroutines for Network Calls:**
-    - Non-blocking API requests
-    - Proper error handling
-
-3. **StateFlow for State Management:**
-    - Efficient state updates
-    - Automatic recomposition
-
-### Potential Improvements
-
-- Implement image caching for face detection
-- Add request debouncing for chat input
-- Optimize ML Kit face detection settings
-- Implement lazy loading for message list
-- Add pagination for large message history
-
----
-
-## 🧪 Testing
-
-### Manual Testing Checklist
-
-**Camera Screen:**
-- [ ] Camera opens without errors
-- [ ] Permission request works correctly
-- [ ] Face detection activates
-- [ ] Emotions update in real-time
-- [ ] Confidence score displays accurately
-- [ ] "No face detected" message appears when appropriate
-- [ ] Camera lifecycle handles properly (pause/resume)
-
-**Chat Screen:**
-- [ ] Text input field works
-- [ ] Send button enables when text entered
-- [ ] Loading state displays during API call
-- [ ] Emotion result appears correctly
-- [ ] Color coding works (Green/Red/Gray)
-- [ ] Error messages show on failures
-- [ ] Multiple messages can be sent
-- [ ] Message list scrolls properly
-
-**Navigation:**
-- [ ] Bottom navigation switches screens
-- [ ] Screen state persists on navigation
-- [ ] Back button works correctly
-- [ ] No crashes on screen changes
-
-**Backend Integration:**
-- [ ] API calls successful when backend running
-- [ ] Error handling works when backend offline
-- [ ] Timeout handling works properly
-- [ ] Response parsing works correctly
-
-### Automated Testing (Not Implemented)
-
-Future testing could include:
-- Unit tests for ViewModels
-- Unit tests for Repository
-- UI tests with Compose testing
-- Integration tests for API client
-- End-to-end tests
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! If you'd like to contribute:
@@ -1262,7 +829,7 @@ Contributions are welcome! If you'd like to contribute:
 
 This project is for educational and demonstration purposes.
 
-**License:** MIT License (or specify your license)
+**License:** MIT License 
 
 Feel free to use, modify, and distribute this project for learning purposes.
 
@@ -1271,131 +838,9 @@ Feel free to use, modify, and distribute this project for learning purposes.
 ## 👨‍💻 Developer Information
 
 **Project:** Emotion Detection App  
-**Developer:** David  
+**Developer:** Bhavishya Mehta  
 **Purpose:** Android Development Internship Assignment  
-**Date:** 2024  
 **Technologies:** Kotlin, Jetpack Compose, CameraX, ML Kit, Ktor
 
----
-
-## 📞 Support & Contact
-
-### Getting Help
-
-If you encounter issues:
-
-1. **Check this README** - Most common issues are covered
-2. **Review Troubleshooting section** - Step-by-step solutions
-3. **Check Limitations section** - Understand known constraints
-4. **Search Stack Overflow** - Many Android/Compose issues documented
-5. **Review official documentation:**
-    - [Android Developers](https://developer.android.com)
-    - [Jetpack Compose](https://developer.android.com/jetpack/compose)
-    - [ML Kit](https://developers.google.com/ml-kit)
-
-### Reporting Issues
-
-When reporting issues, please include:
-- Android version
-- Device model (or emulator details)
-- Steps to reproduce
-- Error messages or crash logs
-- Screenshots (if applicable)
 
 ---
-
-## 📚 Additional Resources
-
-### Documentation Links
-
-- [Jetpack Compose Documentation](https://developer.android.com/jetpack/compose)
-- [CameraX Guide](https://developer.android.com/training/camerax)
-- [ML Kit Face Detection](https://developers.google.com/ml-kit/vision/face-detection)
-- [Retrofit Documentation](https://square.github.io/retrofit/)
-- [Ktor Documentation](https://ktor.io/docs)
-- [Kotlin Coroutines](https://kotlinlang.org/docs/coroutines-overview.html)
-- [MVVM Architecture](https://developer.android.com/topic/architecture)
-- [Hilt Dependency Injection](https://developer.android.com/training/dependency-injection/hilt-android)
-
-### Useful Tutorials
-
-- [Android Basics with Compose](https://developer.android.com/courses/android-basics-compose/course)
-- [ML Kit Codelab](https://developers.google.com/codelabs/mlkit-android)
-- [Building a REST API with Ktor](https://ktor.io/docs/creating-http-apis.html)
-
----
-
-## ✅ Final Checklist
-
-Before deployment or submission:
-
-### Development
-- [ ] All code compiles without errors
-- [ ] No compiler warnings
-- [ ] Code follows Kotlin conventions
-- [ ] All features work as expected
-
-### Testing
-- [ ] Backend runs successfully
-- [ ] App installs on emulator
-- [ ] App installs on physical device
-- [ ] Camera screen works correctly
-- [ ] Chat screen works with backend
-- [ ] All permissions granted properly
-- [ ] No crashes during normal use
-- [ ] Error handling works correctly
-
-### Documentation
-- [ ] README.md is complete and accurate
-- [ ] Code comments are clear
-- [ ] Architecture is documented
-- [ ] API is documented
-- [ ] Limitations are clearly stated
-
-### Configuration
-- [ ] BASE_URL is correctly configured
-- [ ] All dependencies are in gradle files
-- [ ] AndroidManifest.xml is complete
-- [ ] ProGuard rules (if using release build)
-
-### Presentation
-- [ ] Screenshots/demo video prepared
-- [ ] Understand all architectural decisions
-- [ ] Can explain algorithm and logic
-- [ ] Ready to discuss limitations
-- [ ] Have improvement ideas ready
-
----
-
-## 🎯 Quick Command Reference
-
-```bash
-# Backend Commands
-cd backend && ./gradlew run                  # Start backend server
-curl http://localhost:8080                   # Check if backend running
-curl -X POST http://localhost:8080/analyze-text -H "Content-Type: application/json" -d '{"text":"test"}'
-
-# Android Build Commands
-./gradlew build                              # Build project
-./gradlew assembleDebug                      # Build debug APK
-./gradlew assembleRelease                    # Build release APK
-./gradlew installDebug                       # Install on device
-./gradlew clean                              # Clean build files
-
-# ADB Commands
-adb devices                                  # List connected devices
-adb install app-debug.apk                    # Install APK
-adb uninstall com.david.emotiondetection     # Uninstall app
-adb logcat | grep emotiondetection           # View logs
-adb shell am start -n com.david.emotiondetection/.MainActivity  # Launch app
-
-# Network Debugging
-ipconfig                                     # Windows - Get IP
-ifconfig                                     # Mac/Linux - Get IP
-netstat -ano | findstr :8080                 # Windows - Check port
-lsof -i :8080                                # Mac/Linux - Check port
-```
-
----
-
-**🎉 You're all set! Start the backend, run the app, and enjoy emotion detection! 💪**

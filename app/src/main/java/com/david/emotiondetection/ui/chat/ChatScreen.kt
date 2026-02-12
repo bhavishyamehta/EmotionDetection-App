@@ -46,6 +46,14 @@ fun ChatScreen(
             .padding(16.dp)
     ) {
 
+        // Backend requirement note
+        Text(
+            text = "Note: Backend server must be running for emotion detection to work.",
+            color = Color(0xFF1976D2),
+            fontSize = 12.sp,
+            modifier = Modifier.padding(vertical = 4.dp)
+        )
+
         Spacer(modifier = Modifier.height(8.dp))
 
         LazyColumn(
